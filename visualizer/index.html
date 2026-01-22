@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-turn Dialogue Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-gradient"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <p class="eyebrow">数据可视化</p>
+        <h1>多轮对话查看器</h1>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="loadDefault">加载改写默认语料</button>
+      <label class="upload">
+        <input type="file" id="rewriteFileInput" accept=".jsonl,.txt,.json">
+        <span>上传改写 JSONL</span>
+      </label>
+      <label class="upload">
+        <input type="file" id="originalFileInputTop" accept=".jsonl,.txt,.json">
+        <span>上传原始 JSON/JSONL</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel meta">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Case Card</p>
+          <h2 id="caseTitle">选择文件以开始</h2>
+        </div>
+        <div class="status-pill" id="statusPill">未加载</div>
+      </div>
+      <div class="meta-grid">
+        <div>
+          <p class="label">Dialogue ID</p>
+          <p class="value" id="dialogueId">—</p>
+        </div>
+        <div>
+          <p class="label">Topic</p>
+          <p class="value" id="topic">—</p>
+        </div>
+        <div>
+          <p class="label">Emotion</p>
+          <p class="value" id="emotion">—</p>
+        </div>
+        <div>
+          <p class="label">Goal</p>
+          <p class="value" id="goal">—</p>
+        </div>
+        <div>
+          <p class="label">Risk</p>
+          <p class="value" id="risk">—</p>
+        </div>
+        <div>
+          <p class="label">Fingerprint</p>
+          <p class="value" id="fingerprint">—</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control-group">
+          <label for="jumpInput">跳转到 Dialogue ID</label>
+          <div class="jump">
+            <input id="jumpInput" placeholder="例如 10">
+            <button id="jumpButton">跳转</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="searchInput">关键词过滤（内容）</label>
+          <input id="searchInput" placeholder="输入关键词，按回车过滤">
+        </div>
+      </div>
+      <div class="progress">
+        <div class="progress-label">
+          <span id="progressText">0 / 0</span>
+          <span id="filterInfo" class="muted"></span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressValue"></div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button id="prevButton">上一条</button>
+        <button id="nextButton" class="primary">下一条</button>
+      </div>
+    </section>
+
+    <section class="panel conversation">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Before / After</p>
+          <h2 id="conversationTitle">等待加载</h2>
+        </div>
+      </div>
+      <div class="conversation-grid">
+        <div class="message-column">
+          <div class="column-header">
+            <h3>原始对话</h3>
+            <label class="upload mini">
+              <input type="file" id="originalFileInputSide" accept=".jsonl,.txt,.json">
+              <span>上传原始 JSON/JSONL</span>
+            </label>
+          </div>
+          <div id="originalList" class="message-list stacked"></div>
+        </div>
+        <div class="message-column">
+          <div class="column-header">
+            <div>
+              <p class="eyebrow">Rewrite</p>
+              <h3>改写后 · 人工修订</h3>
+            </div>
+            <div class="edit-pill">高亮改动</div>
+          </div>
+          <p class="helper-text">直接编辑右侧文本，绿色标注展示相对于自动改写的修改。</p>
+          <div id="rewriteList" class="message-list stacked"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
